@@ -8,6 +8,7 @@ import cookieParser from "cookie-parser";
 
 import paymentRoutes from "./routes/payment.routes";
 import authRoutes from "./routes/auth.routes";
+import businessRoutes from "./routes/business.routes";
 import adminRoutes from "./routes/admin.routes";
 import productRoutes from "./routes/product.routes";
 import publicRoutes from "./routes/public.routes";
@@ -52,6 +53,7 @@ app.use("/api/payments", paymentRoutes);
 
 // New authentication routes.
 app.use("/api/auth", authRoutes);
+app.use("/api/business", businessRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/products", productRoutes);
 app.use("/api/public", publicRoutes);

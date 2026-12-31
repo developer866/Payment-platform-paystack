@@ -1,7 +1,11 @@
 
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
-import User, { IUser, UserRole } from "../models/user";
+import User, {
+  IBusinessLocation,
+  IUser,
+  UserRole,
+} from "../models/user";
 
 interface RegisterBusinessData {
   name: string;
@@ -9,6 +13,7 @@ interface RegisterBusinessData {
   email: string;
   phone: string;
   password: string;
+  businessLocation: IBusinessLocation;
 }
 
 interface LoginData {
@@ -81,6 +86,7 @@ export const registerBusiness = async (
     password: hashedPassword,
     role: "business",
     status: "pending",
+    businessLocation: data.businessLocation,
   });
 
   return formatUser(user);

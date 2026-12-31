@@ -161,3 +161,10 @@
 {"timestamp":"2026-12-31T15:19:25.383Z","method":"POST","url":"/api/checkout","ip":"::ffff:127.0.0.1","statusCode":400,"duration":"182ms"}
 {"timestamp":"2026-12-31T15:19:40.440Z","method":"POST","url":"/api/products","ip":"::ffff:127.0.0.1","statusCode":201,"duration":"399ms"}
 {"timestamp":"2026-12-31T15:19:55.444Z","method":"POST","url":"/api/checkout","ip":"::ffff:127.0.0.1","statusCode":400,"duration":"432ms"}
+{"timestamp":"2026-12-31T15:34:46.036Z","method":"POST","url":"/api/checkout","ip":"::ffff:127.0.0.1","statusCode":400,"duration":"18896ms"}
+{"timestamp":"2026-12-31T15:35:53.130Z","method":"POST","url":"/api/checkout","ip":"::ffff:127.0.0.1","statusCode":400,"duration":"577ms"}
+{"timestamp":"2026-12-31T15:37:08.818Z","method":"GET","url":"/api/business/profile/location","ip":"::ffff:127.0.0.1","statusCode":404,"duration":"2ms"}
+{"timestamp":"2026-12-31T15:37:19.006Z","method":"POST","url":"/api/business/profile/location","ip":"::ffff:127.0.0.1","statusCode":404,"duration":"1ms"}
+{"timestamp":"2026-12-31T15:37:20.814Z","method":"POST","url":"/api/business/profile/location","ip":"::ffff:127.0.0.1","statusCode":404,"duration":"2ms"}
+{"timestamp":"2026-12-31T15:37:26.996Z","method":"PATCH","url":"/api/business/profile/location","ip":"::ffff:127.0.0.1","statusCode":200,"duration":"450ms"}
+{"timestamp":"2026-12-31T15:37:33.874Z","method":"POST","url":"/api/checkout","ip":"::ffff:127.0.0.1","statusCode":201,"duration":"587ms"}
