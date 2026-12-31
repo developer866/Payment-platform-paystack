@@ -102,3 +102,17 @@
 {"timestamp":"2026-12-31T13:33:10.704Z","method":"GET","url":"/api/public/products?page=1&limit=12","ip":"::ffff:127.0.0.1","statusCode":200,"duration":"498ms"}
 {"timestamp":"2026-12-31T13:33:30.572Z","method":"GET","url":"/api/public/products?page=1&limit=12","ip":"::1","statusCode":200,"duration":"497ms"}
 {"timestamp":"2026-12-31T13:33:31.142Z","method":"GET","url":"/api/public/products?page=1&limit=12","ip":"::1","statusCode":304,"duration":"551ms"}
+{"timestamp":"2026-12-31T13:45:49.267Z","method":"GET","url":"/api/public/products/6b361d4bf93959b4fc0b75e1","ip":"::1","statusCode":500,"duration":"30052ms"}
+{"timestamp":"2026-12-31T13:46:09.123Z","method":"GET","url":"/api/public/products/6b361d4bf93959b4fc0b75e1","ip":"::1","statusCode":500,"duration":"30008ms"}
+{"timestamp":"2026-12-31T13:47:49.708Z","method":"GET","url":"/api/public/products?page=1&limit=12","ip":"::1","statusCode":304,"duration":"685ms"}
+{"timestamp":"2026-12-31T13:47:50.333Z","method":"GET","url":"/api/public/products?page=1&limit=12","ip":"::1","statusCode":304,"duration":"562ms"}
+{"timestamp":"2026-12-31T13:47:54.758Z","method":"GET","url":"/api/public/products/6b361d4bf93959b4fc0b75e1","ip":"::1","statusCode":200,"duration":"496ms"}
+{"timestamp":"2026-12-31T13:47:55.268Z","method":"GET","url":"/api/public/products/6b361d4bf93959b4fc0b75e1","ip":"::1","statusCode":304,"duration":"508ms"}
+{"timestamp":"2026-12-31T13:50:53.499Z","method":"GET","url":"/api/public/products/6b361d4bf93959b4fc0b75e1","ip":"::1","statusCode":304,"duration":"505ms"}
+{"timestamp":"2026-12-31T13:50:53.894Z","method":"GET","url":"/api/public/products/6b361d4bf93959b4fc0b75e1","ip":"::1","statusCode":304,"duration":"383ms"}
+{"timestamp":"2026-12-31T13:51:11.953Z","method":"GET","url":"/api/public/products/6b361d4bf93959b4fc0b75e1","ip":"::1","statusCode":304,"duration":"332ms"}
+{"timestamp":"2026-12-31T13:51:12.412Z","method":"GET","url":"/api/public/products/6b361d4bf93959b4fc0b75e1","ip":"::1","statusCode":304,"duration":"393ms"}
+{"timestamp":"2026-12-31T13:51:56.660Z","method":"GET","url":"/api/public/products?page=1&limit=12","ip":"::1","statusCode":304,"duration":"726ms"}
+{"timestamp":"2026-12-31T13:51:57.202Z","method":"GET","url":"/api/public/products?page=1&limit=12","ip":"::1","statusCode":304,"duration":"536ms"}
+{"timestamp":"2026-12-31T13:52:31.330Z","method":"GET","url":"/api/public/products?page=1&limit=12","ip":"::1","statusCode":304,"duration":"835ms"}
+{"timestamp":"2026-12-31T13:52:32.049Z","method":"GET","url":"/api/public/products?page=1&limit=12","ip":"::1","statusCode":304,"duration":"715ms"}
