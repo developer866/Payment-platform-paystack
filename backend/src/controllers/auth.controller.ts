@@ -23,7 +23,14 @@ export const businessRegister = async (
   res: Response
 ) => {
   try {
-    const { name, businessName, email, phone, password } = req.body;
+    const {
+      name,
+      businessName,
+      email,
+      phone,
+      password,
+      businessLocation,
+    } = req.body;
 
     if (!name || !businessName || !email || !phone || !password) {
       return res.status(400).json({
@@ -39,12 +46,31 @@ export const businessRegister = async (
       });
     }
 
+    // Validate business pickup coordinates
+    if (
+      !businessLocation ||
+      typeof businessLocation.latitude !== "number" ||
+      typeof businessLocation.longitude !== "number" ||
+      !Number.isFinite(businessLocation.latitude) ||
+      !Number.isFinite(businessLocation.longitude) ||
+      businessLocation.latitude < -90 ||
+      businessLocation.latitude > 90 ||
+      businessLocation.longitude < -180 ||
+      businessLocation.longitude > 180
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Valid business pickup coordinates are required",
+      });
+    }
+
     const user = await registerBusiness({
       name,
       businessName,
       email,
       phone,
       password,
+      businessLocation,
     });
 
     return res.status(201).json({
@@ -66,7 +92,6 @@ export const businessRegister = async (
     });
   }
 };
-
 // Login
 export const login = async (
   req: Request,

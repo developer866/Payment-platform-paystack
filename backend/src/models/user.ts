@@ -8,7 +8,10 @@ export type BusinessStatus =
   | "approved"
   | "rejected"
   | "suspended";
-
+export interface IBusinessLocation {
+  latitude: number;
+  longitude: number;
+}
 export interface IUser extends Document {
   name: string;
   businessName?: string;
@@ -18,7 +21,9 @@ export interface IUser extends Document {
   role: UserRole;
   status: BusinessStatus;
   statusReason?: string;
+  businessLocation?: IBusinessLocation;
 }
+
 
 const userSchema = new Schema<IUser>(
   {
@@ -68,6 +73,18 @@ const userSchema = new Schema<IUser>(
     statusReason: {
   type: String,
   trim: true,
+},
+businessLocation: {
+  latitude: {
+    type: Number,
+    min: -90,
+    max: 90,
+  },
+  longitude: {
+    type: Number,
+    min: -180,
+    max: 180,
+  },
 },
   },
   {

@@ -7,6 +7,7 @@ export interface IPayment extends Document {
   status: "pending" | "success" | "failed" | "refunded";
   currency: string;
   description?: string;
+  order?: mongoose.Types.ObjectId;
 }
 
 const paymentSchema = new Schema<IPayment>(
@@ -23,7 +24,11 @@ const paymentSchema = new Schema<IPayment>(
       required: true,
       min: 1,
     },
-
+    order: {
+  type: mongoose.Schema.Types.ObjectId,
+  ref: "Order",
+  index: true,
+},
     reference: {
       type: String,
       required: true,

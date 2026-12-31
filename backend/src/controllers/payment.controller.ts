@@ -5,10 +5,12 @@ import { initializeTransaction } from "../services/paystack.service";
 import { verifyTransaction } from "../services/paystack.service";
 import crypto from "crypto";
 import { verifyPaystackSignature } from "../utils/verify-paystack-signature";
+import Order from "../models/order";
+import { confirmMarketplaceOrder } from "../services/order-payment.service";
 
 export const initializePayment = async (
   req: Request,
-  res: Response
+  res: Response,
 ): Promise<void> => {
   try {
     const { email } = req.body;
@@ -56,7 +58,6 @@ export const initializePayment = async (
         authorizationUrl: paystackResponse.data.authorization_url,
       },
     });
-
   } catch (error) {
     console.error("Payment initialization error:", error);
 
@@ -68,12 +69,11 @@ export const initializePayment = async (
 };
 export const verifyPayment = async (
   req: Request<{ reference: string }>,
-  res: Response
+  res: Response,
 ): Promise<void> => {
   try {
     // 1. Get reference from URL parameters
     const { reference } = req.params;
-    
 
     if (!reference) {
       res.status(400).json({
@@ -96,6 +96,10 @@ export const verifyPayment = async (
 
     // 3. Prevent unnecessary reprocessing
     if (payment.status === "success") {
+      // Reconcile the marketplace order even if
+      // the payment was already marked successful.
+      await confirmMarketplaceOrder(payment._id);
+
       res.status(200).json({
         success: true,
         message: "Payment already verified",
@@ -138,7 +142,6 @@ export const verifyPayment = async (
 
     // 8. Check Paystack transaction status
     if (transaction.status !== "success") {
-
       // Update failed or abandoned transactions
       if (
         transaction.status === "failed" ||
@@ -146,7 +149,7 @@ export const verifyPayment = async (
       ) {
         await Payment.findOneAndUpdate(
           { _id: payment._id, status: "pending" },
-          { status: "failed" }
+          { status: "failed" },
         );
       }
 
@@ -169,7 +172,7 @@ export const verifyPayment = async (
       },
       {
         new: true,
-      }
+      },
     );
 
     // 10. Handle concurrent verification requests
@@ -177,6 +180,8 @@ export const verifyPayment = async (
       const latestPayment = await Payment.findById(payment._id);
 
       if (latestPayment?.status === "success") {
+        await confirmMarketplaceOrder(latestPayment._id);
+
         res.status(200).json({
           success: true,
           message: "Payment already verified",
@@ -191,14 +196,13 @@ export const verifyPayment = async (
       });
       return;
     }
-
+    await confirmMarketplaceOrder(updatedPayment._id);
     // 11. Return successful response
     res.status(200).json({
       success: true,
       message: "Payment verified successfully",
       data: updatedPayment,
     });
-
   } catch (error) {
     console.error("Payment verification error:", error);
 
@@ -211,7 +215,7 @@ export const verifyPayment = async (
 
 export const handlePaystackWebhook = async (
   req: Request,
-  res: Response
+  res: Response,
 ): Promise<void> => {
   try {
     const signature = req.headers["x-paystack-signature"];
@@ -222,10 +226,7 @@ export const handlePaystackWebhook = async (
     }
 
     // 1. Validate Paystack signature
-    const isValid = verifyPaystackSignature(
-      req.body,
-      signature
-    );
+    const isValid = verifyPaystackSignature(req.body, signature);
 
     if (!isValid) {
       res.status(401).send("Invalid signature");
@@ -289,16 +290,24 @@ export const handlePaystackWebhook = async (
       },
       {
         new: true,
-      }
+      },
     );
 
     if (!updatedPayment) {
       console.log("Payment already processed:", reference);
     }
 
+    // Confirm the associated marketplace order.
+    // If this fails, the catch block returns 500,
+    // allowing Paystack to retry the webhook.
+    const successfulPayment = updatedPayment || payment;
+
+    if (successfulPayment.status === "success") {
+      await confirmMarketplaceOrder(successfulPayment._id);
+    }
+
     // 8. Acknowledge the webhook
     res.status(200).send("Webhook processed successfully");
-
   } catch (error) {
     console.error("Webhook processing error:", error);
 
@@ -307,10 +316,7 @@ export const handlePaystackWebhook = async (
   }
 };
 
-export const getPaymentHistory = async (
-  req: Request,
-  res: Response
-) => {
+export const getPaymentHistory = async (req: Request, res: Response) => {
   try {
     // 1. Get query parameters
     const page = Math.max(1, Number(req.query.page) || 1);
@@ -374,10 +380,7 @@ export const getPaymentHistory = async (
   }
 };
 
-export const getPaymentByReference = async (
-  req: Request,
-  res: Response
-) => {
+export const getPaymentByReference = async (req: Request, res: Response) => {
   try {
     const { reference } = req.params;
 

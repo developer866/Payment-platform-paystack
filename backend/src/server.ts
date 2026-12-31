@@ -11,6 +11,8 @@ import authRoutes from "./routes/auth.routes";
 import adminRoutes from "./routes/admin.routes";
 import productRoutes from "./routes/product.routes";
 import publicRoutes from "./routes/public.routes";
+import checkoutRoutes from "./routes/checkout.routes";
+import orderPaymentRoutes from "./routes/order-payment.routes";
 import connectDB from "./config/database";
 import requestLogger from "./middlewares/requestLogger";
 
@@ -53,6 +55,8 @@ app.use("/api/auth", authRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/products", productRoutes);
 app.use("/api/public", publicRoutes);
+app.use("/api/checkout", checkoutRoutes);
+app.use("/api/order-payments", orderPaymentRoutes);
 const startServer = async () => {
   await connectDB();
 
