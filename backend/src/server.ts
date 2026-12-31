@@ -1,34 +1,58 @@
+
+import "dotenv/config";
+
 import express, { Request, Response } from "express";
 import cors from "cors";
 import helmet from "helmet";
-import dotenv from "dotenv";
+import cookieParser from "cookie-parser";
+
 import paymentRoutes from "./routes/payment.routes";
+import authRoutes from "./routes/auth.routes";
+import adminRoutes from "./routes/admin.routes";
+import productRoutes from "./routes/product.routes";
+import publicRoutes from "./routes/public.routes";
 import connectDB from "./config/database";
 import requestLogger from "./middlewares/requestLogger";
-dotenv.config();
 
 const app = express();
 
 app.use(helmet());
-app.use(cors());
-app.use(requestLogger)
-// Webhook must receive the original raw request body
+
+app.use(
+  cors({
+    origin: process.env.CLIENT_URL || "http://localhost:3000",
+    credentials: true,
+  })
+);
+
+app.use(requestLogger);
+
+// Paystack webhook must receive the original raw body.
 app.use(
   "/api/payments/webhook",
   express.raw({ type: "application/json" })
 );
+
 app.use(express.json());
+app.use(cookieParser());
 
 const PORT = process.env.PORT || 4000;
 
 app.get("/health", (req: Request, res: Response) => {
   res.status(200).json({
     success: true,
-    message: "Paystack backend is running",
+    message: "Marketplace backend is running",
   });
 });
+
+// Existing payment routes remain intact.
 app.use("/api/payments", paymentRoutes);
 
+// New authentication routes.
+app.use("/api/auth", authRoutes);
+app.use("/api/admin", adminRoutes);
+app.use("/api/products", productRoutes);
+app.use("/api/public", publicRoutes);
 const startServer = async () => {
   await connectDB();
 
