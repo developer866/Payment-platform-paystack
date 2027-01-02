@@ -168,3 +168,5 @@
 {"timestamp":"2026-12-31T15:37:20.814Z","method":"POST","url":"/api/business/profile/location","ip":"::ffff:127.0.0.1","statusCode":404,"duration":"2ms"}
 {"timestamp":"2026-12-31T15:37:26.996Z","method":"PATCH","url":"/api/business/profile/location","ip":"::ffff:127.0.0.1","statusCode":200,"duration":"450ms"}
 {"timestamp":"2026-12-31T15:37:33.874Z","method":"POST","url":"/api/checkout","ip":"::ffff:127.0.0.1","statusCode":201,"duration":"587ms"}
+{"timestamp":"2026-12-31T15:40:19.087Z","method":"GET","url":"/api/public/products?page=1&limit=12","ip":"::1","statusCode":200,"duration":"4675ms"}
+{"timestamp":"2026-12-31T15:40:19.603Z","method":"GET","url":"/api/public/products?page=1&limit=12","ip":"::1","statusCode":304,"duration":"475ms"}
